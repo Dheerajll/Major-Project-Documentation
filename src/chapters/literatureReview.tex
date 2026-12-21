@@ -1,44 +1,76 @@
 \chapter{LITERATURE REVIEW}
+\label{chap:literature}
 
+This chapter reviews the work this project builds on, organised by theme: the seismic signatures of mass movements, automatic detection and classification systems, and machine-learning approaches. Studies are discussed from the most recent to the oldest, and each section relates the work to the setting of this project, the 26 August 2026 Tsangbu Ri rock--ice collapse recorded by the single broadband station NK.KKN at 57.2~km~\cite{adhikari2026,esfahani2026}. The chapter closes with the gaps that remain and the contribution of this work.
 
-WRITING GUIDELINES FOR LITERATURE REVIEW CHAPTER
+%==========================================================
+\section{Seismic Signatures of Mass Movements}
+\label{sec:signatures}
 
-The Literature Review critically analyzes existing research, technologies, and solutions related to your project. It is NOT merely a summary of papers but rather a synthesis that compares approaches, identifies gaps, and justifies your project's novelty. This chapter should demonstrate your understanding of the field and position your work within the broader research landscape.
+Hibert et al.~\cite{hibert2024} released 31 rock blocks down a gully, recorded them with 16 geophones, and trained a machine-learning model to predict each block's mass and velocity from the seismic signal, with average errors of about 25\% and 10\%, without locating the source. The signal therefore carries physical information, but the amplitude is the quantity most distorted by propagation, so at 57~km this project describes signal shape rather than size.
 
-GENERAL ORGANIZATION PRINCIPLES:
-\begin{itemize}
-    \item Structure by themes or technologies, NOT paper-by-paper summaries
-    \item Write in reverse chronological order within each theme
-    \item Compare and contrast different approaches using tables
-    \item Identify trends and gaps in existing research
-    \item Build argument for why your work is needed
-    \item Cite comprehensively but critically (15-30 high-quality references)
-    \item Each paragraph should relate reviewed work to YOUR project
-\end{itemize}
+Suri\~nach et al.~\cite{surinach2005} showed that the running spectrum (spectrogram) separates snow avalanches from earthquakes, whose time series and total spectra can look alike: as a flow approaches the sensor, high-frequency content grows because high frequencies attenuate over long paths and because the flow entrains mass. The pattern was seen in avalanches recorded close to the path and in one landslide at 9 and 23~km, a preliminary, visual result. At 57~km the source distance changes little during an event, so we expect this cue to be weak and rely on a wider set of observables (duration, onset, spectral content, phase arrivals).
 
-HOW TO WRITE - HARDWARE PROJECTS:
+Slope-failure signals are commonly described as having an emergent onset, no clean P and S arrivals, and radiation lasting seconds to minutes~\cite{wenner2021,surinach2005}, and the Tsangbu Ri collapse showed the same character at regional distance~\cite{adhikari2026}.
 
-Review existing hardware systems addressing similar problems. Describe their architectures, components, performance characteristics, and limitations. Compare different: Sensor technologies, Microcontroller platforms (Arduino, Raspberry Pi, ESP32, STM32), Communication protocols (UART, I2C, SPI, WiFi, Bluetooth), Power management strategies.
+%==========================================================
+\section{Detection and Classification Systems}
+\label{sec:systems}
 
-For ML-enhanced hardware: Review edge AI approaches, Model optimization techniques (quantization, pruning), Inference engines (TensorFlow Lite, ONNX Runtime), Hardware accelerators (GPUs, TPUs, Neural Processing Units).
+Table~\ref{tab:systems} compares the most relevant systems.
 
-Identify gaps: existing systems too expensive, excessive power consumption, lack functionality, cannot operate in specific environments, fail to leverage modern ML techniques.
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{table}[htbp]
+\centering
+\caption{Comparison of detection and classification systems (most recent first).}
+\label{tab:systems}
+\begin{tabular}{|p{0.15\textwidth}|p{0.16\textwidth}|p{0.21\textwidth}|p{0.19\textwidth}|p{0.21\textwidth}|}
+\hline
+\textbf{Study} & \textbf{Target} & \textbf{Method} & \textbf{Strength} & \textbf{Limitation} \\ \hline
+Esfahani et al.~\cite{esfahani2026} & Tsangbu Ri precursors & Clustering + template matching, one station & 172 repeating events from one station & Retrospective; no alarm \\ \hline
+Wenner et al.~\cite{wenner2021} & Slope failures, two Swiss sites & One-step random forest on windows & No separate detector & Few events; earthquake false alarms \\ \hline
+Heck et al.~\cite{heck2018}; Dammeier et al.~\cite{dammeier2016} & Snow avalanches; rockslides & Hidden Markov models & Works on continuous data & Retraining and post-processing \\ \hline
+Provost et al.~\cite{provost2017} & Clay-landslide seismicity & 71 attributes + random forest & About 93\% sensitivity & One site; dense array \\ \hline
+\end{tabular}
+\end{table}
+\endgroup
 
-Include 15-20 high-quality references from IEEE journals, conferences, and technical sources.
+Early systems detect first and classify second~\cite{provost2017,hibert2017}. Provost et al.~\cite{provost2017} used 71 attributes and a random forest to reproduce an analyst's catalogue at about 93\% sensitivity, outperforming 20 human analysts (82\% on average). Hidden Markov models avoid a separate detector but need retraining and post-processing~\cite{dammeier2016,heck2018}. Wenner et al.~\cite{wenner2021} classified every window of the continuous stream into noise, slope failure and earthquake; they reached about 70\% and 80\% slope-failure accuracy at two sites, found three of four known events in 176 days with four earthquake false alarms, and needed a second station 131~km away to remove those. Their two confusion modes, with noise at low signal-to-noise ratio and with earthquakes at high signal-to-noise ratio, are the main risks here (monsoon false alarms and regional earthquakes). Since the Tsangbu Ri collapse radiated for minutes and any energy trigger will detect it, we keep a two-stage cascade with a deliberately over-sensitive front gate.
 
-HOW TO WRITE - ML/SOFTWARE PROJECTS:
+Precursor studies analyse the build-up to failure. Esfahani et al.~\cite{esfahani2026} found 172 repeating events beginning about 20 days before Tsangbu Ri using a single station about 58~km away, and earlier precursors were reported for the Askja, Nuugaatsiaq and Rausu landslides~\cite{schopa2018,poli2017,yamada2016}. These are retrospective analyses without an alarm, so we use the published catalogue as an independent check, not as the product.
 
-Organize around key themes: Application domain background, Relevant algorithms or architectures (CNNs, Transformers, ensemble methods), Datasets commonly used, Evaluation methodologies, Deployment considerations.
+%==========================================================
+\section{Machine Learning Approaches}
+\label{sec:ml}
 
-For ML projects: Review foundational algorithms/architectures. Discuss strengths, weaknesses, computational requirements, and applicability. Compare different approaches (traditional ML vs. deep learning, supervised vs. unsupervised). Use tables to compare model architectures, performance metrics, dataset sizes, and computational costs. Critically evaluate methodologies.
+Supervised feature-based classifiers (random forests and boosting) are the established baseline: they are interpretable, cheap and work with modest data, but they need labelled events~\cite{wenner2021,provost2017}. Wenner et al.~\cite{wenner2021} found that resampling methods did not beat simply lowering the slope-failure probability threshold, and that scores dropped by about 30\% when a model trained at one site was tested at the other. We therefore treat re-weighting as an ablation, use gradient boosting with a random forest as a precedent check, and test transfer on independent field data.
 
-For software projects: Review existing systems, frameworks, or applications. Discuss architectural patterns (MVC, microservices, serverless), technology stacks, scalability approaches, UI paradigms. Compare commercial vs. open-source alternatives.
+Unsupervised methods remove the need for labels. Clustering with a deep scattering network~\cite{seydoux2020,steinmann2022} supplies a template without labels, as in~\cite{esfahani2026}, but only for repeating signals. Novelty detectors~\cite{ruff2018,he2022} learn the ordinary and flag deviations, yet a reconstruction score responds to how loud and unfamiliar a window is and not to the mechanism, so a large regional earthquake can score like the collapse. They serve here as a baseline only.
 
-Identify research gaps: existing models don't generalize to your domain, available software lacks features, current solutions don't scale, insufficient research comparing approaches.
+%==========================================================
+\section{Research Gaps and Our Contribution}
+\label{sec:gaps}
 
-Aim for 20-30 high-quality references from top-tier venues (NeurIPS, ICML, CVPR, ACL, SIGMOD) and industry technical reports.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{table}[htbp]
+\centering
+\caption{Main gaps in the reviewed work and the response of this project.}
+\label{tab:gaps}
+\begin{tabular}{|p{0.45\textwidth}|p{0.45\textwidth}|}
+\hline
+\textbf{Gap} & \textbf{Our response} \\ \hline
+Dense or close networks; a second station needed to remove earthquakes & One broadband station at 57.2~km \\ \hline
+Few local labels; weak transfer between sites & External labels only; tested on independent field data \\ \hline
+Short evaluation with few events, false alarms rarely quantified & False-alarm rate over five monsoon seasons \\ \hline
+Precursor work is retrospective, with no alarm timing & Forward alarm with measured delay \\ \hline
+\end{tabular}
+\end{table}
+\endgroup
 
-STRUCTURE SUGGESTIONS:
-section Related Hardware/Software Systems, section Machine Learning Approaches (if applicable), section Datasets and Benchmarks, section Evaluation Methodologies, section Research Gaps and Our Contribution
-
-LaTeX quick refs: Cite with cite key, Use label and reference via Section ref, Use comparison tables with label and reference via Table ref
+The contribution of this project is a forward alarm at a Himalayan station, timed against the Tsangbu Ri collapse and costed in false alarms per month, using a discriminator trained only on external labels. The event and the precursor sequence are taken from~\cite{adhikari2026,esfahani2026}, and the observables and classifier design build on~\cite{surinach2005,provost2017,wenner2021}. Because the alarm fires after the mass has started to move, the system is a rapid post-failure detector, not an early-warning or predictive system, and its generality is limited to the sites and event tested.
