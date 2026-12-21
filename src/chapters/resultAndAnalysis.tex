@@ -1,16 +1,35 @@
-\chapter{RESULTS AND ANALYSIS}
+%\chapter{RESULTS AND ANALYSIS}
 
-%  WRITING GUIDELINES FOR RESULTS AND ANALYSIS CHAPTER
-%  ====================================================
-The Results and Analysis chapter presents the outcomes of your project and critically analyzes
-them. This chapter demonstrates whether your system meets requirements, compares performance
-against objectives and baselines, and interprets findings. Results should be presented objectively
-with appropriate visualizations, while analysis provides context and explanation. This chapter should be full of charts, tables, and figures illustrating your system's performance and behaviour.
+\chapter{Expected Outcomes}
 
+The project is expected to produce a working seismic detection pipeline for identifying potential distant slope collapse events from continuous recordings at the KKN station. The expected deliverables are:
 
-%  LaTeX quick refs:
 \begin{itemize}
-    \item Always reference figures and tables in the text before they appear.
-    \item Use the cleveref package; write \verb|\cref{fig:label}| or \verb|\Cref{tab:label}| for automatic formatting (add \verb|\usepackage{cleveref}| to the preamble).
-    \item Keep captions descriptive and use unique labels per chapter (e.g., \texttt{fig:my-figure}, \texttt{tab:results}).
+    \item \textbf{Prepared seismic datasets:} A verified archive of continuous KKN recordings, together with selected external datasets for model development and evaluation. STEAD will provide earthquake and noise examples \cite{mousavi2019stead}. The Wang et al. rockfall waveform dataset will provide the primary positive examples, subject to final verification of its dataset record and usage licence.
+
+    \item \textbf{External evaluation data:} The SeismicDF pooled arrays and its continuous field recordings will be reserved for external testing and will not be used for classifier training \cite{song2026seismicdf}.
+
+    \item \textbf{Candidate detection system:} An STA/LTA-based detector that identifies potential seismic event intervals from continuous, preprocessed KKN recordings.
+
+    \item \textbf{Trained classification model:} A calibrated three-class classifier that estimates the probabilities of earthquakes, slope collapses, and noise using extracted physical signal features.
+
+    \item \textbf{Alarm generation mechanism:} A persistence-based mechanism that converts calibrated slope-collapse probabilities into alarms while controlling the false-alarm frequency.
+
+    \item \textbf{System evaluation:} An assessment based on replay of the 26 August 2026 event, five selected negative-control tests, and recovery testing against the 172-event catalogue published by Esfahani et al. \cite{esfahani2026tsangburi}.
+
+    \item \textbf{Research outputs:} Performance summaries, feature and classification results, evaluation plots, and a demonstration interface for the proposed pipeline.
 \end{itemize}
+
+\section{Performance Metrics}
+
+The system's performance will be assessed using the following measurements:
+
+\begin{itemize}
+    \item \textbf{Classification performance:} ROC-AUC, event-level recall, precision, and confusion matrix.
+    \item \textbf{False-alarm performance:} Number of false alarms per week and per month, including seasonal variation.
+    \item \textbf{Detection delay:} Time between the documented event onset and the first generated alarm during replay.
+    \item \textbf{Precursor recovery:} Number and proportion of the 172 catalogue events recovered under the operational and relaxed configurations.
+    \item \textbf{Negative-control performance:} Number of false alarms generated across the five selected negative-control tests.
+\end{itemize}
+
+The project will report measured results rather than assume that predefined performance targets will be achieved. The final outcome will establish the effectiveness and limitations of single-station seismic detection for distant slope collapse events.

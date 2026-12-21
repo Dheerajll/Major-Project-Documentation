@@ -1,7 +1,7 @@
 \chapter{LITERATURE REVIEW}
 \label{chap:literature}
 
-This chapter reviews the work this project builds on, organised by theme: the seismic signatures of mass movements, automatic detection and classification systems, and machine-learning approaches. Studies are discussed from the most recent to the oldest, and each section relates the work to the setting of this project, the 26 August 2026 Tsangbu Ri rock--ice collapse recorded by the single broadband station NK.KKN at 57.2~km~\cite{adhikari2026,esfahani2026}. The chapter closes with the gaps that remain and the contribution of this work.
+This chapter reviews the work this project builds on, organised by theme: the seismic signatures of mass movements, automatic detection and classification systems, and machine-learning approaches. Studies are discussed from the most recent to the oldest, and each section relates the work to the setting of this project, the 26 August 2026 Tsangbu Ri rock--ice collapse recorded by the single broadband station NK.KKN at 57.2~km~\cite{adhikari2026,esfahani2026tsangburi}. The chapter closes with the gaps that remain and the contribution of this work.
 
 %==========================================================
 \section{Seismic Signatures of Mass Movements}
@@ -30,7 +30,7 @@ Table~\ref{tab:systems} compares the most relevant systems.
 \begin{tabular}{|p{0.15\textwidth}|p{0.16\textwidth}|p{0.21\textwidth}|p{0.19\textwidth}|p{0.21\textwidth}|}
 \hline
 \textbf{Study} & \textbf{Target} & \textbf{Method} & \textbf{Strength} & \textbf{Limitation} \\ \hline
-Esfahani et al.~\cite{esfahani2026} & Tsangbu Ri precursors & Clustering + template matching, one station & 172 repeating events from one station & Retrospective; no alarm \\ \hline
+Esfahani et al.~\cite{esfahani2026tsangburi} & Tsangbu Ri precursors & Clustering + template matching, one station & 172 repeating events from one station & Retrospective; no alarm \\ \hline
 Wenner et al.~\cite{wenner2021} & Slope failures, two Swiss sites & One-step random forest on windows & No separate detector & Few events; earthquake false alarms \\ \hline
 Heck et al.~\cite{heck2018}; Dammeier et al.~\cite{dammeier2016} & Snow avalanches; rockslides & Hidden Markov models & Works on continuous data & Retraining and post-processing \\ \hline
 Provost et al.~\cite{provost2017} & Clay-landslide seismicity & 71 attributes + random forest & About 93\% sensitivity & One site; dense array \\ \hline
@@ -40,7 +40,7 @@ Provost et al.~\cite{provost2017} & Clay-landslide seismicity & 71 attributes + 
 
 Early systems detect first and classify second~\cite{provost2017,hibert2017}. Provost et al.~\cite{provost2017} used 71 attributes and a random forest to reproduce an analyst's catalogue at about 93\% sensitivity, outperforming 20 human analysts (82\% on average). Hidden Markov models avoid a separate detector but need retraining and post-processing~\cite{dammeier2016,heck2018}. Wenner et al.~\cite{wenner2021} classified every window of the continuous stream into noise, slope failure and earthquake; they reached about 70\% and 80\% slope-failure accuracy at two sites, found three of four known events in 176 days with four earthquake false alarms, and needed a second station 131~km away to remove those. Their two confusion modes, with noise at low signal-to-noise ratio and with earthquakes at high signal-to-noise ratio, are the main risks here (monsoon false alarms and regional earthquakes). Since the Tsangbu Ri collapse radiated for minutes and any energy trigger will detect it, we keep a two-stage cascade with a deliberately over-sensitive front gate.
 
-Precursor studies analyse the build-up to failure. Esfahani et al.~\cite{esfahani2026} found 172 repeating events beginning about 20 days before Tsangbu Ri using a single station about 58~km away, and earlier precursors were reported for the Askja, Nuugaatsiaq and Rausu landslides~\cite{schopa2018,poli2017,yamada2016}. These are retrospective analyses without an alarm, so we use the published catalogue as an independent check, not as the product.
+Precursor studies analyse the build-up to failure. Esfahani et al.~\cite{esfahani2026tsangburi} found 172 repeating events beginning about 20 days before Tsangbu Ri using a single station about 58~km away, and earlier precursors were reported for the Askja, Nuugaatsiaq and Rausu landslides~\cite{schopa2018,poli2017,yamada2016}. These are retrospective analyses without an alarm, so we use the published catalogue as an independent check, not as the product.
 
 %==========================================================
 \section{Machine Learning Approaches}
@@ -48,7 +48,7 @@ Precursor studies analyse the build-up to failure. Esfahani et al.~\cite{esfahan
 
 Supervised feature-based classifiers (random forests and boosting) are the established baseline: they are interpretable, cheap and work with modest data, but they need labelled events~\cite{wenner2021,provost2017}. Wenner et al.~\cite{wenner2021} found that resampling methods did not beat simply lowering the slope-failure probability threshold, and that scores dropped by about 30\% when a model trained at one site was tested at the other. We therefore treat re-weighting as an ablation, use gradient boosting with a random forest as a precedent check, and test transfer on independent field data.
 
-Unsupervised methods remove the need for labels. Clustering with a deep scattering network~\cite{seydoux2020,steinmann2022} supplies a template without labels, as in~\cite{esfahani2026}, but only for repeating signals. Novelty detectors~\cite{ruff2018,he2022} learn the ordinary and flag deviations, yet a reconstruction score responds to how loud and unfamiliar a window is and not to the mechanism, so a large regional earthquake can score like the collapse. They serve here as a baseline only.
+Unsupervised methods remove the need for labels. Clustering with a deep scattering network~\cite{seydoux2020,steinmann2022} supplies a template without labels, as in~\cite{esfahani2026tsangburi}, but only for repeating signals. Novelty detectors~\cite{ruff2018,he2022} learn the ordinary and flag deviations, yet a reconstruction score responds to how loud and unfamiliar a window is and not to the mechanism, so a large regional earthquake can score like the collapse. They serve here as a baseline only.
 
 %==========================================================
 \section{Research Gaps and Our Contribution}
@@ -73,4 +73,4 @@ Precursor work is retrospective, with no alarm timing & Forward alarm with measu
 \end{table}
 \endgroup
 
-The contribution of this project is a forward alarm at a Himalayan station, timed against the Tsangbu Ri collapse and costed in false alarms per month, using a discriminator trained only on external labels. The event and the precursor sequence are taken from~\cite{adhikari2026,esfahani2026}, and the observables and classifier design build on~\cite{surinach2005,provost2017,wenner2021}. Because the alarm fires after the mass has started to move, the system is a rapid post-failure detector, not an early-warning or predictive system, and its generality is limited to the sites and event tested.
+The contribution of this project is a forward alarm at a Himalayan station, timed against the Tsangbu Ri collapse and costed in false alarms per month, using a discriminator trained only on external labels. The event and the precursor sequence are taken from~\cite{adhikari2026,esfahani2026tsangburi}, and the observables and classifier design build on~\cite{surinach2005,provost2017,wenner2021}. Because the alarm fires after the mass has started to move, the system is a rapid post-failure detector, not an early-warning or predictive system, and its generality is limited to the sites and event tested.
