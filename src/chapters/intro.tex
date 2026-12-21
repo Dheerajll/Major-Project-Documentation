@@ -1,24 +1,66 @@
 \chapter{Introduction}
 
-\noindent\textbf{CHAPTER GUIDE:} Purpose: set context, define the problem, and state objectives + scope. Must include: Background, Problem statement, Objectives, Scope and limitations. How to write: mention domain + current approaches; quantify gaps with metrics. LaTeX: Cite with cite key, reference figures and tables. General rules: formal/technical style; cite non-trivial claims; reference figures/tables in text.
-
 \section{Background}
 
-% Test abbreviations and symbols
-This project uses \gls{ga} and \gls{ml} techniques \cite{deb2002nsga}. We also implement \gls{rl} with \gls{api} integration. The \gls{cpu} and \gls{gpu} work together for processing.
+Areas such as the Himalayas are susceptible to a number of geohazards. Large slope movements including rock falls and landslides can cause significant disruption to both people and facilities as well as affecting river systems. Particularly in more isolated areas, the effects of large slope movements can be widely felt.
 
-Research shows optimization methods are crucial in modern computing \cite{smith2020}. Following IEEE guidelines \cite{ieee2022author, ieee2021editorial}, we implement state-of-the-art algorithms.
+When rocks, earth and/or ice move down slopes, ground motions are produced which can be detected using seismological instruments. Frequently, these differ from `standard' earthquakes. For instance, slope movements may produce more slowly developing and prolonged seismic signals in contrast to earthquakes which tend to produce more abruptly initiated signals and distinct phases \cite{surinach2005,wenner2021}. As mentioned above, however, there can also be similarities between seismic signals from slope movements and those from earthquakes and so distinguishing between them can prove difficult.
 
-The learning rate \gls{symb:alpha} is crucial, and we use discount factor \gls{symb:gamma}. Standard deviation \gls{symb:sigma} helps measure variance with mean \gls{symb:mu}.
+One such example was a large rock-ice slope movement which occurred at Tsangbu Ri in the Nepal Himalaya on 26th August 2026. This caused a highly damaging `explosive' flood within the Trishuli River system. Seismic signals were also detected at seismological stations across Nepal and elsewhere. Initially, this event was recognised as an earthquake by worldwide seismic services but was subsequently recognised as a major slope movement \cite{adhikari2026}.
+
+Additional work analysed seismic data from the KKN station and recognised around 172 repeated seismic signals \cite{esfahani2026}. Activity commenced around 20 days prior to the rock-ice slope movement and then increased in frequency as the movement occurred. Such data provide important insights into the seismicity related to the occurrence of slope movements.
+
+\section{Motivation}
+
+Large slope failures can cause significant impacts, particularly in more secluded areas such as mountainous locations. Slope failure signals can be similar to both earthquakes and other signals which induce ground motion and so it can be challenging to recognise them from seismological data.
+
+A key example where this issue may be analysed using seismological data is the Tsangbu Ri slope failure. Prior work has identified repeated seismic signals at a seismic station (KKN) prior to this event. Here we aim to explore how machine learning can be used to recognise and separate out signals associated with slope failures from both earthquake and non-earthquake signals.
+
+This work will help establish an effective and objective way of recognising large slope failures from seismological data. We will also assess how well our model works for different scenarios and determine how often `false' signals are recognised with minimum delay.
 
 \section{Problem Statement}
 
-\section{Objectives}
-Objevtives should be SMART: Specific, Measurable, Achievable, Relevant, Time-bound. List primary and secondary objectives clearly.
+Seismometers monitor ground movements caused by both natural and man-made events. Earthquakes, slope collapse and other `noise' may all produce detectable signals. Distinguishing between these different sources can prove difficult.
 
+Whilst existing approaches recognise anomalous seismic signals, they cannot successfully recognise if such signals originate from either earthquakes or slope collapse. Furthermore, analysing seismic data to recognise such signals is labour intensive and becomes difficult for extended time-frames.
 
+To overcome these issues, this project aims to develop a new method to  recognise and separate key signals associated with slope collapse from those associated with earthquakes and noise, based on seismometer data. Both seismological and machine learning approaches will be used to achieve this, and their effectiveness assessed using data from the NK.KKN seismometer station.
 
-\section{Scope and Limitations}
-\subsection{Scope}
+\section{Project Scope}
+
+We aim to develop and test a machine learning approach to recognise and separate key seismic events related to large slope failures. The study will primarily use three-component seismic recordings from the NK.KKN station, some 57.2 km from the Tsangbu Ri collapse site.
+
+\subsection{Capabilities}
+
+\begin{itemize}
+    \item \textbf{Seismic Signal Processing:} Process seismological signals to remove sensor responses and filter signals and prepare for further analysis.
+    \item \textbf{Identify Events:} Detect anomalous seismic signals using a short and long term average (STA/LTA) algorithm.
+    \item \textbf{Classify Events:} Extract key information and employ machine learning to recognise possible signals associated with slope collapse and differentiate these from both earthquake signals and other non-earthquake signals.
+    \item \textbf{Issue alarms:} Issue an alarm if classified signals meet specified criteria for event recognition.
+\end{itemize}
 
 \subsection{Limitations}
+
+\begin{itemize}
+    \item \textbf{Limited and Heterogeneous Data:} Insufficient data and recordings from different sources hinder transfer learning across seismic stations and sensor configurations.
+    \item \textbf{No forecasting:} The system does not forecast when (or if) slopes will fail. Instead it recognises and classifies seismic events following the initiation of a slope failure.
+\end{itemize}
+
+\section{Project Applications}
+
+The proposed system may have several practical applications in seismic monitoring and natural-hazard research. The system may be used for:
+
+\begin{itemize}
+    \item \textbf{Mountain Slope Failure Detection:} To recognise potentially significant slope failures within mountainous areas.
+    \item \textbf{Flash-Flood Risk Assessment:} To recognise slope failures which may lead to further risks (for example: flash flood) occurring in lower areas.
+    \item \textbf{Seismological analysis:} To assist in the automatic analysis of extensive seismological data.
+    \item \textbf{Earthquake and Slope-Failure Recognition:} As a further means to recognise and differentiate between slope failures and earthquakes.
+    \item \textbf{Monitoring System Development:} To provide a basis for future work to develop automated systems for monitoring earthquakes and slope failures to assess related risks.
+\end{itemize}
+
+\section{Objectives}
+
+\begin{itemize}
+    \item To develop a generalized machine-learning system for detecting and classifying major slope-failure seismic signals across monitoring stations.
+    \item To evaluate the model through a case study of the 2026 Tsangbu Ri collapse.
+\end{itemize}

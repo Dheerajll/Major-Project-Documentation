@@ -1,0 +1,21 @@
+% ------------------------------------------------------------
+% Literature review entry: Provost et al. (2017) only
+% Use in your report with:  \input{Literature_Review_Provost}
+% If your report already has a bibliography, move the \bibitem
+% entry at the bottom into it and delete the thebibliography block.
+% ------------------------------------------------------------
+
+\section{Random Forest Classification of Landslide Seismicity}
+
+Provost et al.~\cite{provost2017} propose an automatic method to classify the small seismic events produced by slow-moving clay landslides, replacing manual labeling, which is slow and subjective. For each signal found by a simple spectrogram-based detector, they compute 71 attributes describing waveform, spectral content, spectrogram content, network geometry, and polarization, and feed them to a Random Forest trained on analyst-labeled examples. No attributes were selected in advance, so the method can be reused at other sites. They tested it on 1,459 events from the Super-Sauze landslide (France) in four classes: rockfalls, landslide quakes, regional or distant earthquakes, and natural or anthropogenic noise.
+
+The classifier reached an average sensitivity of 93\% ($\pm$1.5\%) and a specificity of 97\%, with each class between 92\% and 94\%, and about 90\% when given only the information available to human analysts. In a comparison with 20 analysts, the analysts averaged 82\%, with large individual differences. The most useful attributes were the ratio of maximum to minimum amplitude across stations, the rise-to-fall time ratio, and signal duration, and using only the ten best attributes lowered sensitivity only to 92\%. The authors state that at least about 150 examples per class are needed.
+
+The study has limitations. It covers one landslide, four classes, and a reference catalog made by a single analyst. It classifies signals that a detector has already flagged, so performance depends on that first step, and some signals remain hard to separate (for example, series of small quakes versus small rockfalls). The method also relies on a dense sensor array, whereas the authors only suggest, without testing it, that it could work with a single sensor or on other targets such as volcanoes.
+
+\begin{thebibliography}{00}
+
+\bibitem{provost2017}
+F. Provost, C. Hibert, and J.-P. Malet, ``Automatic classification of endogenous landslide seismicity using the Random Forest supervised classifier,'' \textit{Geophys. Res. Lett.}, vol. 44, no. 1, pp. 113--120, 2017, doi: 10.1002/2016GL070709.
+
+\end{thebibliography}
